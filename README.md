@@ -21,7 +21,7 @@ changed line marked REVISED — which the Advocate re-checks and signs off.
 
 ## Live demo
 
-- **Try it:** <!-- DEMO_URL --> *(link added after deployment)*
+- **Try it:** https://fluffy-quokka-350808.netlify.app/ *(link added after deployment)*
 - **Showcase post:** <!-- LINKEDIN_URL --> *(link added after posting)*
 
 ## How to run
