@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rundown — AI Event Manager</title>
+<meta name="description" content="Three AI agents plan your event: Mastermind breaks it down, Workhorse builds it, Devil's Advocate checks every number and sends the mistakes back.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">PromptWars × Syntax Squad · event manager ai</p>
+    <h1>Rundown <span class="h1-sub">— the AI Event Manager</span></h1>
+    <p class="tagline">Planning an event means juggling the schedule, the budget, and a hundred
+      tasks — and mistakes are easy to miss. So Rundown plans with three agents, and one of them
+      does nothing but catch mistakes.</p>
+    <div class="agent-legend" aria-label="The three agents">
+      <span class="agent-chip chip-mastermind"><strong>1 · Mastermind</strong> breaks down &amp; assigns</span>
+      <span class="agent-chip chip-workhorse"><strong>2 · Workhorse</strong> completes each step</span>
+      <span class="agent-chip chip-advocate"><strong>3 · Devil's Advocate</strong> checks &amp; sends work back</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ BRIEF FORM ============ -->
+  <section class="card form-card" aria-labelledby="form-title">
+    <h2 id="form-title">Your event brief</h2>
+    <p class="card-sub">The four essentials, plus a few optional details. One click and the agents get to work.</p>
+
+    <form id="brief-form" novalidate>
+      <div class="field">
+        <label for="f-type">Event type <span class="req">*</span></label>
+        <select id="f-type">
+          <option value="wedding">Wedding</option>
+          <option value="birthday">Birthday Party</option>
+          <option value="corporate">Corporate Meetup</option>
+          <option value="community">Community Gathering</option>
+          <option value="launch">Product Launch</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-date">Date <span class="req">*</span></label>
+          <input type="date" id="f-date" value="2027-02-14">
+        </div>
+        <div class="field">
+          <label for="f-start">Start time</label>
+          <input type="time" id="f-start" value="16:00">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-guests">Number of guests <span class="req">*</span></label>
+          <input type="number" id="f-guests" min="1" step="1" value="200">
+        </div>
+        <div class="field">
+          <label for="f-duration">Duration (hours)</label>
+          <select id="f-duration">
+            <option value="120">2</option>
+            <option value="150">2.5</option>
+            <option value="180">3</option>
+            <option value="210">3.5</option>
+            <option value="240">4</option>
+            <option value="270">4.5</option>
+            <option value="300" selected>5</option>
+            <option value="360">6</option>
+            <option value="420">7</option>
+            <option value="480">8</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-budget">Total budget <span class="req">*</span></label>
+          <input type="number" id="f-budget" min="0" step="1" value="20000">
+        </div>
+        <div class="field">
+          <label for="f-currency">Currency</label>
+          <select id="f-currency">
+            <option value="USD" selected>USD ($)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="IDR">IDR (Rp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-title">Event name</label>
+        <input type="text" id="f-title" placeholder="e.g. Alya &amp; Bima's Wedding" maxlength="80">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-city">City</label>
+          <input type="text" id="f-city" placeholder="e.g. Jakarta" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="f-venue">Venue (optional)</label>
+          <input type="text" id="f-venue" placeholder="e.g. The Garden Hall" maxlength="80">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-host">Host name(s)</label>
+          <input type="text" id="f-host" placeholder="e.g. Alya &amp; Bima" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="f-theme">Theme / notes (optional)</label>
+          <input type="text" id="f-theme" placeholder="e.g. Garden party at sunset" maxlength="80">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" id="btn-generate">Run the three agents</button>
+      <button type="button" class="btn-ghost" id="btn-demo">Load the demo brief instead</button>
+      <p class="form-note">Fully deterministic: the same brief always produces the same plan.
+        No accounts, no API keys, nothing leaves your browser.</p>
+    </form>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="results" id="results" aria-live="polite">
+    <div class="card placeholder" id="placeholder">
+      <h2>Nobody has planned anything yet</h2>
+      <p>Fill in the brief and run the agents. You will see Mastermind hand out the work,
+        Workhorse produce a first draft, the Devil's Advocate tear into it — and the
+        corrected final plan, with every fix marked.</p>
+    </div>
+
+    <div id="flow" hidden>
+      <p class="status-line" id="status-line"></p>
+
+      <!-- Stage 1 · Mastermind -->
+      <article class="card stage-card stage-mastermind" id="card-mastermind">
+        <header class="stage-head">
+          <span class="stage-badge badge-mastermind">Agent 1 · Mastermind</span>
+          <h2>The breakdown</h2>
+        </header>
+        <div id="mm-body"></div>
+      </article>
+
+      <!-- Stage 2 · Workhorse draft -->
+      <article class="card stage-card stage-workhorse draft" id="card-draft">
+        <header class="stage-head">
+          <span class="stage-badge badge-workhorse">Agent 2 · Workhorse</span>
+          <h2>Draft v1 <span class="draft-tag">first pass — unchecked</span></h2>
+        </header>
+        <div id="draft-body"></div>
+      </article>
+
+      <!-- Stage 3 · Devil's Advocate -->
+      <article class="card stage-card stage-advocate" id="card-review">
+        <header class="stage-head">
+          <span class="stage-badge badge-advocate">Agent 3 · Devil's Advocate</span>
+          <h2>The review — work sent back</h2>
+        </header>
+        <div id="review-body"></div>
+      </article>
+
+      <!-- Stage 4 · Final plan -->
+      <article class="card stage-card stage-final" id="card-final">
+        <header class="stage-head">
+          <span class="stage-badge badge-final">Workhorse · revised</span>
+          <h2>Final plan v2</h2>
+        </header>
+        <div id="final-body"></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Rundown is built as a visible three-agent prompt pipeline — every agent's prompt template
+    ships in the repo as <strong>PROMPTS.md</strong>. Deterministic by design: the audit is real
+    logic, and the numbers always add up.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
